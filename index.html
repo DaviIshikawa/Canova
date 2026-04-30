@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InovaCat</title>
+    <!-- Pode importar o CSS do Font Awesome assim: 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    -->
+    <title>CanovaRPG</title>
     <style>
+        /* Importa o CSS do font Awesome */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css');
+
         * {
             box-sizing: border-box;
             outline: none;
@@ -21,11 +27,11 @@
         }
 
         body {
-            background-color: rgb(167, 2, 2);
+            background-color: grey;
         }
 
         #wrap {
-            background-color: rgb(94, 36, 170);
+            background-color: rgb(87, 87, 87);
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -34,17 +40,47 @@
 
         /* header filho direto de #wrap */
         #wrap>header {
-            background-color: grey;
+            background-color: rgb(0, 0, 0);
+            color: rgb(0, 0, 0);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            color: rgb(255, 196, 0);
+            margin: .5rem;
+        }
+
+        .title strong {
+            color: rgb(185, 4, 4);
+       }
+
+       .title small {
+        display: block;
+        font-size: .75rem;
+        letter-spacing: .05rem;
+       }
+
+        #wrap>header a {
+            text-decoration: none;
             color: white;
-            padding: 2rem;
+        }
+        #wrap>nav a{
+            text-decoration: none;
+            color: white;
+            padding: 1rem;
         }
 
         #wrap>nav {
-            background-color: rgb(253, 236, 141);
+            background-color: rgb(192, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         #wrap>main {
-            background-color: orange;
+            background-color: rgb(0, 0, 0);
             color: white;
             display: flex;
             flex-direction: column;
@@ -53,18 +89,19 @@
         }
 
         #wrap>main>article {
-            background-color: rgb(185, 31, 178);
+            background-color: rgb(255, 196, 0);
             padding: 1rem;
             flex-grow: 1;
         }
 
         #wrap>main>aside {
-            background-color: rgb(58, 163, 37);
+            background-color: rgb(226, 0, 0);
             padding: 1rem;
         }
 
         #wrap>footer {
-            background-color: rgb(255, 238, 0);
+            background-color: rgb(0, 0, 0);
+            color: white;
         }
 
 
@@ -72,8 +109,9 @@
 
         @media screen and (min-width: 768px) {
             #wrap>main {
-                flex-direction: row-reverse;
+                flex-direction: row;
             }
+
             #wrap>main>aside {
                 /* flex: 0 0 220px; */
                 flex-shrink: 0;
@@ -87,14 +125,23 @@
 
     <div id="wrap">
 
-        <header>Cabeçalho</header>
+        <header>
+            <a href="#Início"><i class="logo fa-brands fa-d-and-d"></i></a>
+            <a href="#Início">
+                <h1 class="title">
+                    <span><strong>CanovaRPG</strong></span>
+                    <small>Dungeons & Dragons RPG!</small>
+                </h1>
+            </a>
+        </header>
 
         <nav>
-            <a href="#Início"><span>Início</span></a>
-            <a href="#Lista"><span>Lista</span></a>
-            <a href="#Contato"><span>Contato</span></a>
-            <a href="#Sobre"><span>Sobre</span></a>
+            <a href="#Início"><i class="fa-solid fa-house"></i><span>Início</span></a>
+            <a href="#Lista"><i class="fa-solid fa-clipboard-list"></i><span>Lista</span></a>
+            <a href="#Contato"><i class="fa-solid fa-comments"></i><span>Contato</span></a>
+            <a href="#Sobre"><i class="fa-solid fa-circle-info"></i><span>Sobre</span></a>
         </nav>
+
 
         <main>
 
