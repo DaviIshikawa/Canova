@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InovaCat</title>
+    <!-- Pode importar o CSS do Font Awesome assim: 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    -->
+    <title>Canova</title>
     <style>
+        /* Importa o CSS do font Awesome */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css');
+
         * {
             box-sizing: border-box;
             outline: none;
@@ -21,26 +27,34 @@
         }
 
         body {
-            background-color: rgb(167, 2, 2);
+            background-color: blueviolet;
         }
 
         #wrap {
-            background-color: rgb(94, 36, 170);
+            background-color: pink;
             height: 100%;
             display: flex;
             flex-direction: column;
             gap: .5rem;
         }
 
-        /* header filho direto de #wrap */
-        #wrap>header {
-            background-color: grey;
-            color: white;
-            padding: 2rem;
+        #wrap>nav {
+            background-color: orange;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
         }
 
-        #wrap>nav {
-            background-color: rgb(253, 236, 141);
+        #wrap>nav a {
+            text-decoration: none;
+            color: #222;
+            padding: 1rem;
+            transition: .2s;
+        }
+
+        #wrap>nav a:hover {
+            background-color: #222;
+            color: orange;
         }
 
         #wrap>main {
@@ -53,32 +67,76 @@
         }
 
         #wrap>main>article {
-            background-color: rgb(185, 31, 178);
+            background-color: green;
             padding: 1rem;
             flex-grow: 1;
         }
 
         #wrap>main>aside {
-            background-color: rgb(58, 163, 37);
+            background-color: blue;
             padding: 1rem;
         }
 
         #wrap>footer {
-            background-color: rgb(255, 238, 0);
+            background-color: red;
         }
 
 
-        /* Media Queries */
+        /* Media Queries - Telas maiores 768px */
 
         @media screen and (min-width: 768px) {
             #wrap>main {
-                flex-direction: row-reverse;
+                flex-direction: row;
             }
+
             #wrap>main>aside {
                 /* flex: 0 0 220px; */
                 flex-shrink: 0;
                 flex-basis: 220px;
             }
+        }
+
+        #wrap>header {
+            display: flex;
+            align-items: center;
+            background-color: #333;
+            gap: .5rem;
+        }
+
+        #wrap>header a {
+            text-decoration: none;
+        }
+
+        #wrap>header .logo {
+            font-size: 4rem;
+            color: rgb(255, 60, 0);
+        }
+
+        #wrap>header .title {
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #wrap>header .title h1 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        #wrap>header .title i {
+            font-size: small;
+            color: orange;
+        }
+
+        #wrap>header .title span {
+            color: orange;
+        }
+
+        #wrap>header .title small {
+            font-family: monospace;
+            letter-spacing: .25rem;
         }
     </style>
 </head>
@@ -87,13 +145,23 @@
 
     <div id="wrap">
 
-        <header>Cabeçalho</header>
+        <header>
+            <a href="#Início" class="logo"><i class="fa-brands fa-d-and-d"></i></a>
+            <a href="#Início" class="title">
+                <h1>
+                    <i class="fa-solid fa-less-than"></i>
+                    <span>C</span>a<span>N</span>ova
+                    <i class="fa-solid fa-greater-than"></i>
+                </h1>
+                <small>Categorize tudo!</small>
+            </a>
+        </header>
 
         <nav>
-            <a href="#Início"><span>Início</span></a>
-            <a href="#Lista"><span>Lista</span></a>
-            <a href="#Contato"><span>Contato</span></a>
-            <a href="#Sobre"><span>Sobre</span></a>
+            <a href="#Início"><i class="fa-solid fa-house"></i><span>Início</span></a>
+            <a href="#Lista"><i class="fa-solid fa-clipboard-list"></i><span>Lista</span></a>
+            <a href="#Contato"><i class="fa-solid fa-comments"></i><span>Contato</span></a>
+            <a href="#Sobre"><i class="fa-solid fa-circle-info"></i><span>Sobre</span></a>
         </nav>
 
         <main>
