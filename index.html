@@ -44,7 +44,7 @@
             background-color: rgb(28, 189, 41);
             display: flex;
             align-items: center;
-            justify-content: start;
+            justify-content: space-evenly;
         }
 
         #wrap>nav a {
@@ -57,14 +57,18 @@
             flex-direction: column
         }
 
+        #wrap>nav a i {
+            font-size: 2rem;
+        }
+
         #wrap>nav a:hover {
             background-color: #000000;
             color: rgb(51, 196, 51);
         }
 
-        #wrap>nav a:first-child {
-            margin-right: auto;
-        }
+        
+
+        
 
         #wrap>main {
             background-color: rgb(255, 255, 255);
@@ -190,6 +194,16 @@
                 justify-content: space-between;
             }
 
+            #wrap>nav a {
+                flex-direction: row;
+                gap: .25rem;
+            }
+
+            #wrap>nav a i {
+                font-size: 1.25rem;
+            }
+
+
         }
     </style>
 </head>
@@ -225,7 +239,9 @@
             <a href="#Lista"><i class="fa-solid fa-clipboard-list fa-fw"></i><span>Lista</span></a>
             <a href="#Contato"><i class="fa-solid fa-comments fa-fw"></i><span>Contato</span></a>
             <a href="#Sobre"><i class="fa-solid fa-circle-info fa-fw"></i><span>Sobre</span></a>
+            <!-- <a href="#Login"><i class="fa-solid fa-right-to-bracket fa-fw"></i><span>Login</span></a> -->
         </nav>
+
 
         <main>
 
@@ -244,7 +260,11 @@
 
         </main>
 
-        <footer>Rodapé</footer>
+        <footer>
+            <a href="#Início"><i class="fa-solid fa-house fa-fw"></i></a>
+            <div>&copy; 2026 Davi Ishikawa</div>
+            <a href="#top"><i class="fa-solid fa-circle-up fa-fw"></i></a>
+        </footer>
 
     </div>
 
