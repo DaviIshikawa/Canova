@@ -7,10 +7,15 @@
     <!-- Pode importar o CSS do Font Awesome assim: 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     -->
+    <link rel="shortcut icon" href="img/favicon_canova_remove.png" type="image/x-icon">
     <title>CanovaRPG</title>
     <style>
-        /* Importa o CSS do font Awesome */
+    /* Importa o CSS do font Awesome usando CSS @import */
         @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css');
+
+        /***************/
+        /* Reset geral */
+        /***************/
 
         * {
             box-sizing: border-box;
@@ -26,52 +31,41 @@
             font-size: 16px;
         }
 
-        body {
-            background-color: rgb(36, 35, 35);
+        /* Links padrão */
+
+        a {
+            text-decoration: none;
+            color: steelblue;
         }
 
+        a:hover {
+            color: orangered;
+        }
+
+        /* Fundo da página */
+
+        body {
+            background-color: blueviolet;
+        }
+
+        /* Elemento principal abaixo do body */
+
         #wrap {
-            background-color: rgb(114, 114, 114);
+            background-color: pink;
             height: 100%;
             display: flex;
             flex-direction: column;
             gap: .5rem;
         }
 
-        /* Menu principal */
+        /**********************/
+        /* Conteúdo principal */
+        /**********************/
 
-        #wrap>nav {
-            background-color: rgb(28, 189, 41);
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-        }
+        /* Elemento pai - flex */
 
-        #wrap>nav a {
-            text-decoration: none;
-            color: #000000;
-            padding: 1rem;
-            transition: .2s;
-            display: flex;
-            align-items: center;
-            flex-direction: column
-        }
-
-        #wrap>nav a i {
-            font-size: 2rem;
-        }
-
-        #wrap>nav a:hover {
-            background-color: #000000;
-            color: rgb(51, 196, 51);
-        }
-
-
-
-
-        /* Conteúdo do site */
         #wrap>main {
-            background-color: rgb(255, 255, 255);
+            background-color: orange;
             color: white;
             display: flex;
             flex-direction: column;
@@ -79,23 +73,28 @@
             flex-grow: 1;
         }
 
+        /* Flexbox com conteúdo principal */
+
         #wrap>main>article {
-            background-color: rgb(202, 0, 0);
+            background-color: green;
             padding: 1rem;
             flex-grow: 1;
         }
 
+        /* Flexbox com conteúdo complementar opcional */
+
         #wrap>main>aside {
-            background-color: rgb(138, 0, 18);
+            background-color: blue;
             padding: 1rem;
         }
 
+        /* Rodapé */
+
         #wrap>footer {
-            background-color: rgb(23, 207, 48);
+            background-color: red;
         }
 
-
-
+        /* Cabeçalho da página */
 
         #wrap>header {
             background-color: #333;
@@ -103,11 +102,15 @@
             flex-direction: column;
         }
 
+        /* Formata um ícone como logotipo */
+
         .header-logo {
             display: flex;
             align-items: center;
             gap: .5rem;
         }
+
+        /* Formulário de pesquisa */
 
         .header-search {
             display: flex;
@@ -135,14 +138,13 @@
             background-color: rgb(231, 231, 231);
         }
 
-
         #wrap>header a {
             text-decoration: none;
         }
 
         #wrap>header .logo {
             font-size: 4rem;
-            color: rgb(192, 0, 0);
+            color: orange;
         }
 
         #wrap>header .title {
@@ -155,44 +157,79 @@
         #wrap>header .title h1 {
             margin: 0;
             display: flex;
-            align-items: center;
+            align-items: start;
         }
 
-        #wrap>header .title i {
-            font-size: small;
-            color: rgb(223, 223, 223);
-        }
 
         #wrap>header .title span {
-            color: rgb(179, 0, 0);
+            color: orange;
         }
 
         #wrap>header .title small {
             font-family: monospace;
-            letter-spacing: .25rem;
+            letter-spacing: 0.1rem;
         }
 
-        /* Media Queries - Telas maiores 768px */
+        /* Menu principal */
+
+        #wrap>nav {
+            background-color: orange;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        #wrap>nav a {
+            text-decoration: none;
+            color: #222;
+            padding: 1rem;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: .45rem;
+        }
+
+        #wrap>nav a i {
+            font-size: 2rem;
+        }
+
+        #wrap>nav a:hover {
+            background-color: #222;
+            color: orange;
+        }
+
+
+        /* Media Queries - Telas >= 768px */
 
         @media screen and (min-width: 768px) {
+
+            /* Reposiciona os conteúdos */
+
             #wrap>main {
                 flex-direction: row;
             }
 
             #wrap>main>aside {
-                /* flex: 0 0 220px; */
+
+                /* flex: 0 0 220px; → o mesmo que abaixo! */
+
                 flex-shrink: 0;
                 flex-basis: 220px;
             }
         }
 
-        /* Media Queries - Telas maiores 575px */
+        /* Media Queries - Telas >= 575px */
         @media screen and (min-width: 575px) {
+
+            /* Reposiciona o formulário de pesquisa */
 
             #wrap>header {
                 flex-direction: row;
                 justify-content: space-between;
             }
+
+            /* reposiciona o menu principal */
 
             #wrap>nav a {
                 flex-direction: row;
@@ -202,7 +239,6 @@
             #wrap>nav a i {
                 font-size: 1.25rem;
             }
-
 
         }
     </style>
@@ -215,7 +251,7 @@
         <header>
             <!--  Logotipo e nome do site -->
             <div class="header-logo">
-                <a href="#Início" class="logo"><i class="fa-brands fa-critical-role"></i></a>
+                <a href="#Início" class="logo"><i class="fa-solid fa-dice-d20"></i></a>
                 <a href="#Início" class="title">
                     <h1>
 
